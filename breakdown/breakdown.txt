@@ -1,0 +1,75 @@
+1. datasets
+	•	Prepare generated_dataset.csv with varied login patterns
+	•	Ensure sample_logins.csv has normal and failed logins
+
+⸻
+
+2. modules/arrays_linkedlist
+	•	Implement dynamic array storage in storage.c
+	•	Implement linked list storage in storage.c
+	•	Implement insertion, deletion, traversal functions
+	•	Test performance (array vs linked list)
+
+⸻
+
+3. modules/stack
+	•	Implement stack in suspicious_stack.c
+	•	Push login results for each user
+	•	Detect k consecutive failed logins
+	•	Expose functions in suspicious_stack.h
+
+⸻
+
+4. modules/queue
+	•	Implement FIFO queue in login_queue.c
+	•	Simulate login requests from dataset
+	•	Extend to priority queue for high-risk IPs
+
+⸻
+
+5. modules/searching
+	•	Implement blacklist array in blacklist.c
+	•	Implement linear search
+	•	Implement binary search
+	•	Test search performance on blacklist
+	•	Define public functions in blacklist.h
+
+⸻
+
+6. modules/sorting
+	•	Count failed logins per user in ranking.c
+	•	Implement Bubble, Insertion, Quick, Merge sorts
+	•	Compare sorting performance
+	•	Expose functions in ranking.h
+
+⸻
+
+7. modules/trees
+	•	Implement classification tree in classification_tree.c
+	•	Store username, fail count, category
+	•	Implement tree traversal to classify users
+	•	Expose functions in classification_tree.h
+
+⸻
+
+8. modules/graphs
+	•	Implement attack graph in attack_graph.c
+	•	Add nodes for accounts, edges for shared IPs
+	•	Implement BFS/DFS to trace attack spread
+	•	Expose functions in attack_graph.h
+
+⸻
+
+9. integration
+	•	main.c:
+	•	Read CSV dataset
+	•	Store login attempts using arrays/linked lists
+	•	Track suspicious users with stack
+	•	Simulate login requests with queue
+	•	Check blacklist
+	•	Sort users by failed logins
+	•	Classify users via tree
+	•	Analyze attack spread with graph
+	•	Print final report/alerts
+	•	utils.c: helper functions for CSV parsing, string handling, timers
+

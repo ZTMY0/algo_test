@@ -1,0 +1,28 @@
+Recommended Dataset Sizes
+
+1. sample_logins.csv
+
+Size: 50 to 80 lines
+
+Reasoning:
+	•	Small enough to understand manually.
+	•	Perfect for testing modules one by one.
+	•	Shows normal behaviour only (clean baseline).
+	•	Lightweight for debugging.
+
+This file should stay simple because professors often open it during the presentation.
+
+⸻
+
+2. generated_dataset.csv
+
+Size: 500 to 1000 lines
+
+Reasoning:
+	•	Large enough to show differences between sorting/searching algorithms.
+	•	Contains realistic and varied attack patterns.
+	•	Still manageable to load into memory using C data structures.
+	•	Enough data to test graphs, brute force attacks, and classification logic.
+	•	Meets the requirement “unique dataset” without overloading the project.
+
+More than 1000 entries becomes unnecessary work and increases debugging time.

@@ -1,0 +1,198 @@
+=============================
+MODULE 3 — LOGIN REQUEST SIMULATION (QUEUE)
+=============================
+
+Objective:
+----------
+Simulate the arrival and processing of login requests using a FIFO queue.
+Extend the simulation with a priority mechanism where high-risk IPs are
+processed before normal login requests.
+
+This module models real-world authentication systems where login events
+arrive continuously and must be processed in order, with exceptions for
+high-risk events.
+
+----------------------------------------
+1. CONCEPTUAL OVERVIEW
+----------------------------------------
+
+A login request represents a single authentication attempt extracted
+from the dataset (LoginRecord).
+
+Each request passes through the system as an "event".
+
+The system processes events:
+- Sequentially (FIFO)
+- Or by priority (high-risk first)
+
+The queue is an internal mechanism and is NOT exposed directly to the user.
+
+----------------------------------------
+2. BASE QUEUE (FIFO SIMULATION)
+----------------------------------------
+
+Data Structure:
+---------------
+- Queue implemented using a linked list
+- Enqueue at the rear
+- Dequeue from the front
+
+Purpose:
+--------
+- Preserve arrival order of login requests
+- Simulate real-time login traffic
+
+Behavior:
+---------
+- All login records are automatically enqueued at program startup
+- The user never manually enqueues records
+- Processing a login request = dequeueing one record
+
+FIFO Guarantees:
+----------------
+- First login request added is the first processed
+- Ensures fairness and realistic event ordering
+
+----------------------------------------
+3. QUEUE OPERATIONS (INTERNAL)
+----------------------------------------
+
+Core operations:
+----------------
+- initQueue        → Initialize empty queue
+- enqueue          → Add login request to queue
+- dequeue          → Remove next login request
+- isQueueEmpty     → Check if queue is empty
+- peekQueue        → View next request without removing
+
+These functions are NOT CLI commands.
+They support system behavior internally.
+
+----------------------------------------
+4. LOGIN REQUEST PROCESSING
+----------------------------------------
+
+Processing a request means:
+----------------------------
+- Removing it from the queue
+- Displaying its details
+- Passing it to analysis modules (Module 2 – Stack logic)
+
+Each processed request may:
+- Update user activity stacks
+- Affect anomaly detection
+- Increment counters/statistics
+
+----------------------------------------
+5. EXTENSION: PRIORITY QUEUE (HIGH-RISK IPS)
+----------------------------------------
+
+Motivation:
+-----------
+In real security systems, not all login attempts are treated equally.
+Suspicious or high-risk login attempts are prioritized.
+
+Definition of High-Risk:
+------------------------
+An IP address is considered high-risk if:
+- It appears in a predefined blacklist
+- OR exceeds a failed login threshold
+- OR is flagged by Module 2 analysis
+
+----------------------------------------
+6. PRIORITY QUEUE DESIGN
+----------------------------------------
+
+Approach:
+---------
+Use TWO queues:
+1. High-Risk Queue (priority queue)
+2. Normal Queue (standard FIFO)
+
+Processing Rule:
+----------------
+- If High-Risk Queue is NOT empty → process from it
+- Else → process from Normal Queue
+
+This preserves FIFO order within each category
+while enforcing priority globally.
+
+----------------------------------------
+7. ENQUEUE LOGIC (AUTOMATIC)
+----------------------------------------
+
+When loading records:
+---------------------
+For each LoginRecord:
+- Evaluate risk level
+- If high-risk → enqueue into High-Risk Queue
+- Else → enqueue into Normal Queue
+
+This evaluation happens ONCE at initialization
+(or dynamically during processing if extended later).
+
+----------------------------------------
+8. PROCESSING ORDER GUARANTEE
+----------------------------------------
+
+Order of processing:
+--------------------
+1. High-risk login requests (FIFO among themselves)
+2. Normal login requests (FIFO among themselves)
+
+This ensures:
+- Fast reaction to threats
+- No starvation inside priority levels
+
+----------------------------------------
+9. CLI INTEGRATION (ABSTRACTION)
+----------------------------------------
+
+User commands do NOT mention queues explicitly.
+
+Example user actions:
+---------------------
+- "Process next login event"
+- "Process all login events"
+- "Show queue status"
+
+Internally:
+-----------
+- Commands trigger dequeue operations
+- Priority logic is invisible to the user
+
+----------------------------------------
+10. EDGE CASES
+----------------------------------------
+
+Handled cases:
+--------------
+- Processing when both queues are empty
+- Displaying queue state when empty
+- High-risk IP not present in dataset
+- All requests marked high-risk
+- No high-risk requests at all
+
+Expected behavior:
+------------------
+- Graceful messages
+- No crashes
+- Clear system feedback
+
+----------------------------------------
+11. MODULE 3 OUTPUT
+----------------------------------------
+
+What Module 3 Produces:
+-----------------------
+- Realistic login event flow simulation
+- Ordered and prioritized processing
+- Seamless integration with Modules 1 & 2
+
+Pipeline:
+---------
+CSV → Storage → (Priority) Queue → Processing → Stack Analysis
+
+----------------------------------------
+END OF MODULE 3
+----------------------------------------

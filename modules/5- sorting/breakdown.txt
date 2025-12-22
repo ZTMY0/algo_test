@@ -1,0 +1,57 @@
+MODULE 5 – SORTING (RANKING OF ACCOUNTS)
+
+Objective
+	•	Rank users based on number of failed logins.
+	•	Test and compare bubble sort, insertion sort, quick sort, merge sort.
+	•	Determine crossover points for performance (which algorithm is fastest depending on dataset size).
+
+⸻
+
+Step 1: Collect Failed Login Counts
+	1.	Traverse all login records from Module 1 (LoginStorage).
+	2.	Maintain a dynamic array of user entries:
+    UserStats {
+        username
+        failedLogins
+}
+    3.	If a user already exists in the array, increment failedLogins.
+	4.	Otherwise, insert a new entry (initially by the order the username is encountered).
+
+⸻
+
+Step 2: Sorting Algorithms
+
+Implement the four required algorithms on the array of UserStats by failedLogins descending:
+Algorithm                                   Notes / Use Case
+Bubble Sort                                 Simple, easy to implement, O(n²), only for small datasets
+Insertion Sort                              Efficient for nearly sorted data, O(n²) worst case
+Quick Sort                                  Fast on large datasets, average O(n log n), watch for worst-case O(n²)
+Merge Sort                                  Stable, O(n log n), consistent performance for all sizes
+
+
+⸻
+
+Step 3: Performance Comparison
+	1.	Create a performance_comparison folder.
+	2.	Generate a dataset of size 100k login records.
+	3.	Run each sorting algorithm on the UserStats array.
+	4.	Measure and record execution time using clock() or chrono.
+	5.	Compare results and identify crossover points where one algorithm becomes faster than another.
+
+
+
+⸻
+
+Step 4: Integration
+	1.	After sorting, store the ranked array for:
+	•	Reporting top N users with most failed logins.
+	•	Feeding into high-risk queue in Module 3 (optional).
+	2.	Display rankings in CLI:
+	•	username | failedLogins
+	•	Allow printing top 10, 50, 100 users.
+
+⸻
+
+Step 5: Optional Enhancements
+	•	Keep the array stable by username if two users have same number of failed logins.
+	•	Allow dynamic selection of algorithm in CLI to test performance interactively.

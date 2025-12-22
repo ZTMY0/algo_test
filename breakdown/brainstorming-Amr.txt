@@ -1,0 +1,57 @@
+<Amr>
+
+Project's Flow :
+
+Read dataset → Store records (Array/List)
+                ↓
+            Queue simulation (FIFO)
+                ↓
+      For each record → update Stack(user)
+                ↓
+   Check Blacklist (Search) and classify in Tree
+                ↓
+     Build Graph(IP connections) and detect spread
+                ↓
+     Output suspicious users / IPs
+
+
+Project potential layout : 
+
+malicious-login-detector/
+├── include/
+│   ├── stack.h
+│   ├── queue.h
+│   ├── arraylist.h
+│   ├── tree.h
+│   ├── graph.h
+│   └── utils.h
+├── src/
+│   ├── stack.c
+│   ├── queue.c
+│   ├── arraylist.c
+│   ├── tree.c
+│   ├── graph.c
+│   ├── dataset.c
+│   ├── analyzer.c
+│   └── main.c
+├── data/
+│   └── logins.csv
+├── tests/
+│   ├── test_stack.c
+│   ├── test_queue.c
+│   └── ...
+├── Makefile
+├── README.md
+└── report/
+    └── project_report.pdf
+
+
+Why? You may ask. Well first of all having seperated .c files for each data structure will make it easier to modify or improve without having to touch other files
+Secondly, It'll be easier to remodify after compilation
+Thirdly, Having a .c and .h for each file will assure reusability (just like any library)
+Fourthly, It'll make the code more readable and maintanable, which will make the debugging process waaay easier
+Fifthly, and most important in my opinion, is collaboration, each one of us can work on its seperate task without worrying about conflicts with somebody's else work
+
+
+Don't hesitate to write your own thoughts here, let's make this file our reference and log file for thoughts surrounding the project. 
+</Amr>

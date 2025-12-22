@@ -1,0 +1,13 @@
+Here is the exact order of work, step by step : 
+	1.	Create dataset
+	2.	Module 1: Arrays + Linked Lists (login record storage)
+	3.	Module 2: Stack (suspicious user tracker)
+	4.	Module 3: Queue + Priority Queue (login request simulation)
+	5.	Module 4: Searching (blacklist checker – linear + binary)
+	6.	Module 5: Sorting (failed-login ranking – bubble, insertion, quick, merge)
+	7.	Module 6: Trees (classification tree)
+	8.	Module 7: Graphs (attack spread simulation – BFS/DFS)
+	9.	Integration: Combine all modules into one CLI tool
+	10.	Testing: Run full system on dataset
+	11.	Report: Write 5–8 pages
+	12.	Demo: Prepare final presentation and defense

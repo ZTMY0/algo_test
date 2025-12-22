@@ -1,0 +1,74 @@
+Phase 1: Core Data Storage
+	1.	modules/arrays_linkedlist
+	•	Implement dynamic array for login storage
+	•	Implement linked list for login storage
+	•	Functions: insert, delete, traverse
+	•	Test with sample dataset
+
+Reason: Other modules rely on storing login attempts efficiently.
+
+⸻
+
+Phase 2: User Activity Tracking
+	2.	modules/stack
+	•	Implement stack for recent login results per user
+	•	Detect k consecutive failed logins
+	•	Test with simulated login sequences
+
+⸻
+
+Phase 3: Login Simulation
+	3.	modules/queue
+	•	Implement FIFO queue to simulate incoming login requests
+	•	Extend with priority queue for high-risk IPs
+	•	Integrate with stack to mark suspicious users during simulation
+
+⸻
+
+Phase 4: Blacklist & Searching
+	4.	modules/searching
+	•	Implement blacklist of usernames/IPs
+	•	Linear search and binary search
+	•	Test detection of blacklisted accounts during login simulation
+
+⸻
+
+Phase 5: Sorting & Ranking
+	5.	modules/sorting
+	•	Count failed logins per user
+	•	Implement Bubble, Insertion, Quick, Merge sorts
+	•	Sort users by failed login counts
+	•	Test sorting and timing performance
+
+⸻
+
+Phase 6: Classification
+	6.	modules/trees
+	•	Build classification tree (Normal, Suspicious, Attack)
+	•	Traverse tree to assign categories based on login history
+	•	Integrate with sorted ranking for final user categorization
+
+⸻
+
+Phase 7: Attack Spread Analysis
+	7.	modules/graphs
+	•	Model accounts as nodes, shared IPs as edges
+	•	Implement BFS/DFS to trace attack spread
+	•	Generate report of clusters/attacker patterns
+
+⸻
+
+Phase 8: Integration
+	8.	integration/main.c
+	•	Combine all modules: CSV → storage → stack → queue → blacklist → sorting → tree → graph
+	•	Print alerts, user rankings, and attack spread results
+	9.	integration/utils.c
+	•	Helper functions: CSV parsing, string handling, timers, memory management
+
+⸻
+
+Phase 9: Testing & Reporting
+	•	Test modules individually and in combination
+	•	Measure performance (time/space complexity)
+	•	Generate charts or tables for report
+	•	Prepare demo scenarios

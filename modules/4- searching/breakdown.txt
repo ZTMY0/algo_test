@@ -1,0 +1,69 @@
+MODULE 4 – SEARCHING (BLACKLIST)
+
+Objective:
+Implement efficient searching to detect known malicious IPs.
+
+Data Structures:
+- Sorted array of blacklisted IP addresses
+
+Algorithms:
+- Linear Search (O(n))
+- Binary Search (O(log n))
+
+Core Functions:
+- loadBlacklist(filename)
+- isBlacklistedLinear(ip)
+- isBlacklistedBinary(ip)
+- printBlacklist()
+
+Integration:
+- Used during queue processing (Module 3)
+- Affects login risk classification
+- High-risk logins are flagged instantly
+
+CLI Commands:
+- Show blacklist
+- Search IP manually
+- Process login with blacklist verification
+
+Security Rationale:
+Fast searching is critical in real-time intrusion detection systems.
+
+Complexity Focus:
+Demonstrate difference between O(n) and O(log n)
+
+
+
+⸻
+
+1️⃣ What is the blacklist (conceptually)?
+
+A blacklist is:
+
+A collection of users whose behavior has been classified as dangerous
+based on Module 2 (stack-based suspicious detection).
+
+Each blacklisted entry should answer:
+	•	Who is blocked? (username or IP)
+	•	Why? (number of failed attempts)
+	•	How severe? (optional ranking)
+
+⸻
+
+2️⃣ Data structure choice (important justification)
+
+Why an array (not stack, not queue)?
+
+Because Module 4 is about searching:
+	•	Linear Search → works on arrays
+	•	Binary Search → requires sorted array
+
+Stacks & queues ❌
+	•	No random access
+	•	Bad for searching
+
+Trees ❌ (for now)
+	•	Overkill
+	•	Not requested in project
+
+✔ Dynamic array = best choice

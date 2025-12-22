@@ -1,0 +1,58 @@
+Dataset Breakdown
+
+Two CSV datasets are used in the project. Each serves a distinct role and represents different types of login activity. The descriptions below explain their content and purpose in a straightforward, accessible way.
+
+⸻
+
+1. sample_logins.csv — Clean Baseline Dataset
+
+Purpose:
+This dataset represents normal, everyday login activity. It acts as a simple baseline to illustrate what legitimate system behaviour looks like.
+
+Characteristics:
+	•	Contains approximately 20 to 50 login attempts.
+	•	Only normal users are included.
+	•	No repeated failures or suspicious patterns.
+	•	IP addresses and timestamps follow consistent, realistic behavior.
+
+Fields:
+	•	timestamp — time of the login attempt
+	•	user_id — identifier of the user
+	•	ip_address — source IP of the attempt
+	•	device_id — device identifier
+	•	status — “success” or “failed”
+
+Reason for inclusion:
+This file provides a controlled, easy-to-understand dataset for validating the basic functionality of the system and serves as a baseline for comparing normal versus abnormal activity.
+
+⸻
+
+2. generated_dataset.csv — Comprehensive Attack Simulation Dataset
+
+Purpose:
+This is the primary dataset used to test detection algorithms. It contains a large mix of normal and malicious login attempts and is designed to be unique, as required by the project.
+
+Characteristics:
+	•	Typically contains 1,000 to 5,000 login attempts.
+	•	Includes normal behaviour as well as multiple types of attacks.
+	•	Uses varied time windows, IP pools, usernames, and device patterns.
+
+Attack Patterns Included:
+	1.	Brute‑force attempts:
+A single user account receives many rapid failed logins from one or multiple IP addresses.
+	2.	Credential stuffing:
+A single IP address attempts to log in to many different accounts with repeated failures.
+	3.	Geo‑impossible logins:
+A user logs in from two distant countries within an unrealistically short time window.
+	4.	Bot‑like bursts:
+Very fast sequences of attempts that do not match human behavior.
+
+Fields (same structure as the baseline dataset):
+	•	timestamp
+	•	user_id
+	•	ip_address
+	•	device_id
+	•	status
+
+Reason for inclusion:
+This dataset enables realistic testing of the system’s ability to identify suspicious behaviour, classify attacks, analyze patterns across users, and evaluate detection accuracy. It also fulfills the requirement of producing a unique dataset for the project.

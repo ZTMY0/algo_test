@@ -1,0 +1,57 @@
+So, in our project, the goal was to store and manage login attempts efficiently, using both arrays and linked lists, and then later perform things like filtering, anomaly detection, and summarizing results.
+
+Here’s how the information from our performance comparison guided the design:
+
+⸻
+
+1. Arrays for quick access and summary
+	•	From the benchmarks, we saw that arrays are extremely fast for insertion at the end and for traversal.
+	•	That’s why in the main implementation, we store all login records in an array.
+	•	This allows us to:
+	•	Quickly count SUCCESS / FAIL / UNKNOWN statuses for the summary.
+	•	Easily filter by username, status, or IP with a simple loop.
+	•	Use indices for operations like retrieving the most recent N records.
+	•	Since the dataset size is known and fits comfortably within our MAX_RECORDS, array overhead is negligible, and we get blazing fast access.
+
+⸻
+
+2. Linked lists for flexibility
+	•	Even though arrays are fast, linked lists give us dynamic memory and easy insertion without worrying about the max size (theoretically).
+	•	In our implementation, we still maintain a linked list version of the dataset. Why?
+	•	It helps when we want to insert at the head or dynamically add records without shifting data.
+	•	It also serves as a comparison and as a demonstration of alternative storage strategies, which was part of the project requirement.
+	•	Traversal is slower than arrays due to memory jumps, but for smaller queries or anomaly detection modules, it is still efficient.
+
+⸻
+
+3. Using both structures together
+	•	In our main.c implementation, whenever we load the CSV:
+	1.	We insert the record into the array (recordsArray) for fast summary and filtering.
+	2.	We simultaneously insert the same record into the linked list for flexibility and traversal demonstrations.
+	•	This way, the program benefits from both worlds:
+	•	Fast analytics using the array.
+	•	Flexible operations using the linked list.
+
+⸻
+
+4. Real-world impact on our modules
+	•	Filtering by user, IP, or status uses the array because it’s faster to loop through contiguous memory.
+	•	Building user stacks for suspicious login tracking uses linked lists or dynamic nodes when we need easy insertion of recent login attempts.
+	•	Benchmark insights helped us choose:
+	•	When to prefer arrays (most operations).
+	•	When to prefer linked lists (inserting/removing records dynamically, maintaining order).
+
+⸻
+
+5. Why this approach works for large datasets
+	•	Our generated dataset has 32k+ records, which is already large.
+	•	Arrays handle this size with almost zero delay because memory is contiguous.
+	•	Linked lists handle this size too, but we are aware that for millions of records, memory fragmentation could slow it down, which is something we can mention as a caveat.
+
+⸻
+
+Conclusion:
+	•	Essentially, the performance comparison justified our dual storage strategy:
+	•	Array → fast, summary-friendly, analytical tasks.
+	•	Linked list → dynamic insertion, flexible data structure exploration.
+	•	Every module in our main program—filtering, anomaly detection, summary—benefits from this careful choice.

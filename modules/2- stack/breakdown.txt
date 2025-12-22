@@ -1,0 +1,93 @@
+Module 2 – Suspicious User Tracker (Stack)
+
+CSV / Module 1 Integration
+	•	Module 2 relies on Module 1 as the data source.
+	•	Uses login records (timestamp, username, status, IP, location, device) already stored in Module 1’s array or linked list.
+	•	Purpose: Detect users with k consecutive failed login attempts.
+	•	Stack per user stores recent login statuses to check for consecutive failures.
+	•	This ensures that detection works on consistent data, avoiding duplication or desynchronization.
+
+-------------------------------------------------------------------------------------
+
+Function                                How it uses Module1
+initUserStack()                 Initializes an empty stack for a user
+pushStatus()                    Adds a login status ("SUCCESS" or "FAIL") to the user's stack
+popStatus()                     Removes the oldest status from the stack to maintain size k
+checkSuspicious()               Checks if the top k statuses are all FAIL -> marks user as suspicious
+buildUserStacks()               Iterates over Module 1 records to populate stacks for all users
+printSuspiciousUsers()          Outputs all users currently marked as suspicious
+
+-------------------------------------------------------------------------------------
+
+Structs 
+
+a) Stack Node 
+
+typedef struct StackNode {
+    char status[10];           // "SUCCESS" or "FAIL"
+    struct StackNode* next;    // Pointer to next node
+} StackNode;
+
+Reasoning:
+	•	Linked list implementation of a stack allows dynamic size for each user.
+	•	O(1) push/pop operations are essential for tracking consecutive failures efficiently.
+
+
+b) User Stack
+
+typedef struct {
+    char username[20];         // User being tracked
+    StackNode* top;            // Top of stack
+    int count;                 // Number of elements in stack
+} UserStack;
+
+Reasoning:
+	•	Keeps track of top element for quick consecutive FAIL checking.
+	•	count allows easy comparison to k without traversing the stack.
+
+
+c) Suspicious Tracker 
+
+typedef struct {
+    UserStack* stacks;         // Array of user stacks
+    int numUsers;              // Number of users being tracked
+    int k;                     // Threshold for consecutive failures
+} SuspiciousTracker;
+
+Reasoning:
+	•	Array of UserStack allows fast access by index or search by username.
+	•	Stack inside each user is linked list → efficient dynamic push/pop.
+	•	Combining array + linked list provides both fast lookup of users and dynamic tracking of login outcomes.
+
+-------------------------------------------------------------------------------------
+2. Necessary Functions
+
+Initialization
+void initUserStack(UserStack* stack, const char* username);
+	•	Initializes an empty stack for a user with top = NULL and count = 0.
+
+
+void initSuspiciousTracker(SuspiciousTracker* tracker, int k);
+	•	Sets numUsers = 0 and stores k (consecutive failure threshold).
+
+
+Stack Operations (Linked List)
+void pushStatus(UserStack* stack, const char* status);
+void popStatus(UserStack* stack);
+	•	Push: Adds new status at top → O(1).
+	•	Pop: Removes oldest status if stack exceeds size k.
+	•	Ensures that each stack contains only the last k login attempts.
+
+
+Detection Functions:
+void checkSuspicious(UserStack* stack, int k, int* isSuspicious);
+	•	Checks top k statuses → if all FAIL, marks user as suspicious.
+
+
+void buildUserStacks(SuspiciousTracker* tracker, LoginStorage* storage);
+	•	Iterates Module 1 login records.
+	•	For each username, pushes login status into the corresponding stack.
+	•	Dynamically creates stacks for new users.
+
+void printSuspiciousUsers(SuspiciousTracker* tracker);
+	•	Prints usernames with k consecutive FAILs.

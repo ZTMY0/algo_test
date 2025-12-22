@@ -1,0 +1,58 @@
+Module 7 – Graphs: Attack Spread Simulation
+===========================================
+
+Objective:
+----------
+Simulate how brute-force attacks or credential stuffing attempts propagate across multiple accounts.
+Identify attackers and visualize the spread through accounts connected by shared IPs.
+
+Data Structures:
+----------------
+- Graph (Adjacency List)
+  - Each node represents a user account.
+  - Edges connect accounts that have been accessed from the same IP address multiple times.
+- Queue (for BFS) or Stack (for DFS) to traverse the graph.
+
+Algorithm Overview:
+-------------------
+1. Graph Construction
+   - Iterate through login records.
+   - For each IP, track all usernames that used it.
+   - If an IP is associated with multiple usernames, add edges between these accounts.
+   - Keep track of suspicious/fail counts per user (can reuse data from Module 2 & 6).
+
+2. Attack Spread Simulation
+   - Start from known attacker nodes (e.g., users marked as suspicious or high-risk).
+   - Use BFS or DFS to traverse connected accounts.
+   - Mark visited nodes as affected by the attacker.
+   - Collect statistics on the number of accounts compromised per IP or attacker.
+
+3. Visualization / Reporting
+   - Print a list of attacker accounts and the accounts affected.
+   - Group accounts by:
+       - Attacker (highly suspicious)
+       - Suspicious (connected but lower fail rate)
+       - Normal (connected indirectly)
+   - Optionally, show the graph connections or number of hops from attackers.
+
+Time Complexity:
+----------------
+- Graph construction: O(N + E), where N = number of unique users, E = number of edges (shared IPs)
+- BFS/DFS traversal: O(N + E)
+- Overall: O(N + E) per simulation run
+
+Space Complexity:
+-----------------
+- O(N + E) for adjacency list representation
+- O(N) for visited array/set
+- O(Q) for BFS/DFS queue or stack
+
+Integration with CLI:
+---------------------
+- Option 12: Run Attack Spread Analysis
+- Input: LoginStorage records, SuspiciousTracker info, Blacklist (optional)
+- Output: Clear grouping of:
+    - Attackers
+    - Suspicious users
+    - Normal users affected indirectly
+- Reuses data from Modules 1, 2, and 4-6 for consistency.

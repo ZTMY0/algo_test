@@ -1,0 +1,128 @@
+Module 1 – Login Storage
+
+CSV as the Single Source of Truth
+	•	All login data (timestamp, username, status, IP, location, device) is in one CSV.
+	•	Module 1 reads this CSV and stores it in memory in both:
+	•	Array → for fast access, filtering, and sorting.
+	•	Linked list → for dynamic insertion, traversal, and potential stack/queue operations.
+	•	This approach ensures that all other modules work with a consistent dataset, avoiding duplication or desynchronization.
+------------------------------------------------------------------------------------------------------------------    
+
+Module 1 Functions Align with CSV Use
+
+Function                                                            How It Uses the CSV / Storage
+loadCSV()                                                           Reads every record from the CSV into the array and linked list.
+printRecordsByUsername()                                            Filters records by username from the stored CSV data.
+printRecordsByStatus()                                              Filters records by status (SUCCESS/FAIL).
+printRecordsByIP()                                                  Filters records by IP.
+printSummary()                                                      Counts totals, successes, failures, etc., from all CSV records.
+
+------------------------------------------------------------------------------------------------------------------    
+
+1. Structs
+
+a) LoginRecord
+
+Represents a single login attempt.
+
+typedef struct {
+    char timestamp[20];  // When the login occurred
+    char username[20];   // User performing the login
+    char status[10];     // "SUCCESS" or "FAIL"
+    char ip[16];         // IP address
+    char location[50];   // Geographic location
+    char device[50];     // Device used
+} LoginRecord;
+
+Reasoning:
+	•	Contains all CSV fields.
+	•	Used as the unit of storage for both arrays and linked lists.
+
+
+b) Linked List Node
+
+typedef struct Node {
+    LoginRecord data;
+    struct Node* next;
+} Node;
+
+Reasoning:
+	•	Each node stores one login record and a pointer to the next.
+	•	Enables dynamic insertion at the head in O(1) time.
+
+
+c) LoginStorage
+
+typedef struct {
+    LoginRecord recordsArray[MAX_RECORDS]; // Fixed-size array
+    int arraySize;                         // Current number of records
+    Node* head;                             // Head of linked list
+} LoginStorage;
+
+
+Reasoning:
+	•	Combines array for fast access and sorting and linked list for dynamic insertion and traversal.
+	•	No global variables → modular and reusable in CLI.
+
+------------------------------------------------------------------------------------------------------------------    
+
+2. Necessary Functions
+Initialization
+
+void initStorage(LoginStorage* storage);
+
+	•	Resets array size to 0 and linked list head to NULL.
+	•	Ensures clean starting point before loading CSV or adding records.
+
+Add Record
+
+void addRecord(LoginStorage* storage, LoginRecord r);
+	•	Adds a record to both array and linked list.
+	•	Array: O(1) insertion at the end.
+	•	Linked list: O(1) insertion at the head.
+	•	Reasoning: Keeps both structures in sync so you can choose the best one for each operation later.
+
+Load CSV
+void loadCSV(LoginStorage* storage, const char* filename);
+
+	•	Reads login attempts from CSV and calls addRecord() for each.
+	•	Parses all 6 fields: timestamp, username, status, IP, location, device.
+	•	Reasoning: CLI-ready function for loading data efficiently.
+
+
+Print Functions
+void printRecordsArray(LoginStorage* storage);
+void printRecordsLinkedList(LoginStorage* storage);
+
+	•	Array: fast iteration and printing, easy for summaries or sorted data.
+	•	Linked list: can traverse chronologically or dynamically as needed.
+
+CLI-Friendly Filter Functions
+void printRecordsByUsername(LoginStorage* storage, const char* username);
+void printRecordsByStatus(LoginStorage* storage, const char* status);
+void printRecordsByIP(LoginStorage* storage, const char* ip);
+void printSummary(LoginStorage* storage);
+
+	•	Enable interactive CLI commands for filtering and summarizing data.
+	•	Array used here for fast indexed access.
+	•	Linked list could be used if we needed dynamic filtering while adding new records in real time.
+
+------------------------------------------------------------------------------------------------------------------    
+
+3. Why Arrays vs Linked Lists
+
+Feature :                                                                   Implemented With                                          Reason
+
+Fast access / sorting / ranking / CLI filtering                                  Array                                     Arrays allow O(1) index access and efficient sorting algorithms (quicksort, mergesort). Perfect for batch analysis.
+
+Dynamic insertion / chronological traversal / real-time additions               Linked List                                 Linked lists allow O(1) insertion at head, no need to shift memory. Perfect for simulating recent login tracking and stack/queue operations.
+
+
+Summary:
+	•	Arrays → historical analysis, sorting, CLI filtering
+	•	Linked lists → real-time updates, dynamic traversal, easy insertion
+	•	Both → flexible and efficient system foundation
+
+
+
+

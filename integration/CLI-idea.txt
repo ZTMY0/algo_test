@@ -1,0 +1,19 @@
+===============================
+   Malicious Login Detector
+===============================
+1. Load login records from CSV
+2. Show all login records
+3. Filter records
+   3.1 By Username
+   3.2 By Status (SUCCESS/FAIL)
+   3.3 By IP Address
+4. Show summary statistics
+5. Detect suspicious users (k consecutive fails)
+6. Simulate login requests
+7. Search blacklist
+8. Rank users by failed logins
+9. Classify login attempts
+10. Simulate attack spread
+0. Exit
+===============================
+Enter your choice: 

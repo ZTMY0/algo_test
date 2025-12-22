@@ -1,0 +1,121 @@
+MODULE 6 – USER CLASSIFICATION (classification_tree.c)
+======================================================
+
+OBJECTIVE
+---------
+The objective of Module 6 is to classify each user into one of three security
+categories: Normal, Suspicious, or Attack. This module does not perform raw
+detection itself; instead, it aggregates and interprets the results produced
+by the previous modules of the project.
+
+The classification is rule-based and relies on login behavior analysis.
+
+
+INPUTS
+------
+Module 6 depends on the following structures produced earlier:
+
+- LoginStorage:
+  Contains all login records loaded from the CSV file.
+
+- SuspiciousTracker:
+  Stores per-user stacks of login attempts, used to detect consecutive failures.
+
+- LoginQueue (highRiskQ):
+  Contains users flagged as high-risk by queue processing logic.
+
+- Blacklist:
+  Contains users identified as attackers based on repeated malicious behavior.
+
+
+OUTPUT
+------
+- A dynamically allocated array of UserClassification structures.
+- Each entry represents one unique user with:
+  - Failed login count
+  - Maximum consecutive failed logins
+  - High-risk queue status
+  - Blacklist status
+  - Final security category
+
+
+HELPER FUNCTIONS
+----------------
+
+1. getMaxConsecutiveFails()
+   - Traverses the stack associated with a user in SuspiciousTracker.
+   - Counts the maximum number of consecutive "FAIL" login attempts.
+   - Used to detect brute-force style behavior.
+
+2. isUserInQueue()
+   - Traverses the high-risk queue.
+   - Returns 1 if the user exists in the queue, otherwise 0.
+
+3. userExists()
+   - Prevents duplicate user entries.
+   - Ensures each user is classified only once, even if multiple login
+     records exist.
+
+
+CLASSIFICATION PROCESS
+----------------------
+
+1. Memory Allocation
+   - Allocates an array large enough to store one classification per user.
+   - Actual size is tracked using a separate counter.
+
+2. Unique User Detection
+   - Iterates through all login records.
+   - Processes each username only once.
+
+3. Login Statistics Calculation
+   - Counts total login attempts per user.
+   - Counts total failed login attempts.
+   - Computes failure ratio:
+       failedLogins / totalLogins
+
+4. Security Signal Aggregation
+   - Retrieves maximum consecutive failures.
+   - Checks presence in high-risk queue.
+   - Checks blacklist membership.
+   - Initializes behavior flags (multi-device, impossible location).
+
+5. Rule-Based Classification
+
+   ATTACK:
+   - User is blacklisted
+   OR
+   - User is in high-risk queue with extremely high failed login count.
+
+   SUSPICIOUS:
+   - Three or more consecutive failures
+   OR
+   - High failure ratio relative to total activity
+   OR
+   - Behavioral anomaly flags (future extensions).
+
+   NORMAL:
+   - User does not satisfy any Attack or Suspicious conditions.
+
+
+DESIGN CHOICES
+--------------
+- Rule-based classification ensures transparency and predictability.
+- One classification per user prevents data duplication.
+- Thresholds are intentionally conservative to minimize false negatives.
+- Modular design allows future enhancement (geolocation, device tracking).
+
+
+LIMITATIONS
+-----------
+- Failure ratio can incorrectly flag low-activity users.
+- Multi-device and impossible location flags are placeholders.
+- Thresholds may require tuning based on dataset characteristics.
+
+
+CONCLUSION
+----------
+Module 6 serves as the decision layer of the system. It consolidates behavioral
+signals from multiple modules and applies clear security rules to assign a
+final classification. This design provides explainable and extensible user
+security assessment suitable for intrusion detection scenarios.
